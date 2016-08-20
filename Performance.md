@@ -7,18 +7,18 @@ The expression parsing gives small overhead when generating links but the overal
 // * All measurements are for exactly 5000 generated URLs.
 
 // Expressions without parameters
-urlHelper.Action("Action", "My"); // ~20ms
-urlHelper.Action<MyController>(c => c.Action()); // ~44ms
+urlHelper.Action("Action", "My"); // ~8ms
+urlHelper.Action<MyController>(c => c.Action()); // ~35ms
 
 // Expressions with constant parameters
-urlHelper.Action("Action", "My", new { id = 1, text = "text" }); // ~16 ms
-urlHelper.Action<MyController>(c => c.Action(1, "text")); // ~53 ms
+urlHelper.Action("Action", "My", new { id = 1, text = "text" }); // ~28 ms
+urlHelper.Action<MyController>(c => c.Action(1, "text")); // ~39 ms
 
 // Expression with variables as parameters
-urlHelper.Action("Action", "My", new { id, text }); // ~32 ms
-urlHelper.Action<MyController>(c => c.Action(id, text)); // ~67 ms
+urlHelper.Action("Action", "My", new { id, text }); // ~22 ms
+urlHelper.Action<MyController>(c => c.Action(id, text)); // ~51 ms
 
 // Expression with model objects as values
-urlHelper.Action("Action", "My", new { id, model = new Model { Integer = 2, String = "text" } }); // ~20 ms
+urlHelper.Action("Action", "My", new { id, model = new Model { Integer = 2, String = "text" } }); // ~15 ms
 urlHelper.Action<MyController>(c => c.Action(id, new Model { Integer = 2, String = "text" })); // ~48 ms
 ``` 
